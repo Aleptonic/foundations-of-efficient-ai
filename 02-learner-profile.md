@@ -14,6 +14,7 @@ purpose: Context for the tutor. Read once per session; it changes rarely.
 ## Why this course
 - **Measured gap (Dec 2026):** turning intuition into explicit mathematical formulation. Baseline quiz on his own idea: conceptual 5/7, **formulation 3/9**, critical reasoning 3/4. The pattern: reaches for higher abstractions (manifolds, topology, "shape") before the mechanics are established; can drift from the problem asked to a different one; has treated complexity as evidence of correctness.
 - Also: from-scratch implementation is rusty.
+- **PS0 diagnostic (17 Dec 2026):** 2 ✓ / 4 ~ / 8 ✗ of 14. Definitions and rules (norm, projection, condition number, gradient rules, Lagrange multiplier, variance rules) were not recalled, so Module 0 is relearning, not review. Self-rated ✓ was wrong once (CLT failure condition): calibration to watch.
 - **Not** gaps: conceptual breadth, connecting ideas across domains, product-level formulation (problem definition, architecture, success criteria). His job trains those daily.
 - The habit to build: *"What is the exact mathematical object I am trying to learn, and what evidence would show I have learned it?"*
 
