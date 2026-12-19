@@ -9,8 +9,8 @@ note: The single source of truth for where the course stands. Updated at the end
 ## Current position
 - **Week:** 0
 - **Part / unit:** Module 0 — Orientation
-- **Next step:** Week 1 (Mon 21 Dec): MML Ch. 2–3. Carry-over: one sentence on what the covariance diagonal holds (recitation is otherwise written, from the student's own words).
-- **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass; timing done (0.4 s loop vs 0.01 s vectorized, ≈40×; predicted 30–40×); MML section numbers verified. Recitation written (`foundations-lab/labs/recitation-week0.md`), missing the diagonal point.
+- **Next step:** Week 1 (Mon 21 Dec): MML Ch. 2–3. Week 0 closed 2026-12-19.
+- **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass; timing done (0.4 s loop vs 0.01 s vectorized, ≈40×; predicted 30–40×); MML section numbers verified. Recitation written (`foundations-lab/labs/recitation-week0.md`). Week 0 complete.
 - **Gates passed:** —
 - **Last updated:** 2026-12-19
 
