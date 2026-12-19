@@ -7,7 +7,7 @@ note: The single source of truth for where the course stands. Updated at the end
 # Progress log
 
 ## Current position
-- **Week:** 0
+- **Week:** 1 (starts Mon 21 Dec; Week 0 complete)
 - **Part / unit:** Module 0 — Orientation
 - **Next step:** Week 1 (Mon 21 Dec): MML Ch. 2–3. Week 0 closed 2026-12-19.
 - **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass; timing done (0.4 s loop vs 0.01 s vectorized, ≈40×; predicted 30–40×); MML section numbers verified. Recitation written (`foundations-lab/labs/recitation-week0.md`). Week 0 complete.
@@ -27,7 +27,7 @@ note: The single source of truth for where the course stands. Updated at the end
 |---|---|---|---|---|---|
 | 2026-12-14 | 0 | office hours | Course overview; PS0 and Module 0 plan discussed; created `foundations-lab/` skeleton with Lab 0 tests (4 erroring, as expected) | Sit PS0 closed-book | — |
 | 2026-12-17 | 0 | review | PS0 self-rated and marked; log and profile updated | Skim MML Ch. 1–7 contents, then Lab 0 | — |
-| 2026-12-19 | 0 | lab | MML skim done and section numbers verified against PDF; timing done; `lab0.py` written, reviewed, 4/4 tests pass | Timing script with written prediction, then recitation | — |
+| 2026-12-19 | 0 | lab | MML skim done and section numbers verified against PDF; timing done; `lab0.py` written, reviewed, 4/4 tests pass | Week 1 Mon: MML Ch. 2–3 reading + lecture notes | — |
 
 ## Scores
 | Week | Item | Conceptual /7 | Formulation /9 | Critical /4 | Total | Notes |
