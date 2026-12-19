@@ -9,8 +9,8 @@ note: The single source of truth for where the course stands. Updated at the end
 ## Current position
 - **Week:** 0
 - **Part / unit:** Module 0 — Orientation
-- **Next step:** Lab 0 remainder: timing script (loop vs vectorized, with written prediction first) in `foundations-lab/labs/`, plus recitation paragraph; verify Module 0 section numbers against the MML PDF; then Week 1.
-- **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass (2026-12-19); timing script and recitation pending.
+- **Next step:** Week 1 (Mon 21 Dec): MML Ch. 2–3. Carry-over: one sentence on what the covariance diagonal holds (recitation is otherwise written, from the student's own words).
+- **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass; timing done (0.4 s loop vs 0.01 s vectorized, ≈40×; predicted 30–40×); MML section numbers verified. Recitation written (`foundations-lab/labs/recitation-week0.md`), missing the diagonal point.
 - **Gates passed:** —
 - **Last updated:** 2026-12-19
 
@@ -27,7 +27,7 @@ note: The single source of truth for where the course stands. Updated at the end
 |---|---|---|---|---|---|
 | 2026-12-14 | 0 | office hours | Course overview; PS0 and Module 0 plan discussed; created `foundations-lab/` skeleton with Lab 0 tests (4 erroring, as expected) | Sit PS0 closed-book | — |
 | 2026-12-17 | 0 | review | PS0 self-rated and marked; log and profile updated | Skim MML Ch. 1–7 contents, then Lab 0 | — |
-| 2026-12-19 | 0 | lab | MML skim done; `lab0.py` written, reviewed, 4/4 tests pass | Timing script with written prediction, then recitation | — |
+| 2026-12-19 | 0 | lab | MML skim done and section numbers verified against PDF; timing done; `lab0.py` written, reviewed, 4/4 tests pass | Timing script with written prediction, then recitation | — |
 
 ## Scores
 | Week | Item | Conceptual /7 | Formulation /9 | Critical /4 | Total | Notes |
@@ -36,7 +36,7 @@ note: The single source of truth for where the course stands. Updated at the end
 
 | Week | Problem set (✓ / ~ / ✗) | Lab (tests passed, prediction made?) |
 |---|---|---|
-| 0 | PS0: ✓2 ~4 ✗8 (diagnostic, ungraded) | Lab 0: tests 4/4; timing prediction not yet made |
+| 0 | PS0: ✓2 ~4 ✗8 (diagnostic, ungraded) | Lab 0: tests 4/4; prediction 30–40× made before running, measured ≈40× (loop was row-wise, half-vectorized); stated reason "parallel execution" was wrong: it is per-iteration Python interpreter overhead vs one compiled loop |
 
 ## Error log
 | Date | Week | Item | Category (concept / formulation / algebra / code) | What went wrong | Fixed on (date) |

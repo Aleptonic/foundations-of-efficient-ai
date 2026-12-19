@@ -112,5 +112,5 @@ Time spent: _
 
 ## 11. Known open items
 
-- Module 0 reading section numbers come from the MML book's chapter structure and are to be **verified against the PDF in Week 0**. Unit readings (Murphy pages, Nagel sections) were verified on 9 Dec 2026.
+- Module 0 reading section numbers were **verified against `resources/mml-book.pdf` on 19 Dec 2026**: Ch. 2–7 sections named in the syllabus all exist; every chapter 2–7 has an Exercises section (Ch. 7 too, though Week 3 lists only Ch. 5). Unit readings (Murphy pages, Nagel sections) were verified on 9 Dec 2026.
 - Weekday slots assume Mon/Wed/Thu/Fri mornings; adjust if the log shows otherwise.
