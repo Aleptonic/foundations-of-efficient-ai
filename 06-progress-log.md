@@ -9,10 +9,10 @@ note: The single source of truth for where the course stands. Updated at the end
 ## Current position
 - **Week:** 0
 - **Part / unit:** Module 0 — Orientation
-- **Next step:** (1) skim MML Ch. 1 + contents of Ch. 2–7 and verify Module 0 section numbers against the PDF (not yet confirmed done); (2) Lab 0 — write `foundations-lab/toolkit/lab0.py` until `python3 -m pytest` passes (4 tests, currently erroring because the module does not exist); then Week 1.
-- **Status:** PS0 done (self-marked 2026-12-17). Skim and Lab 0 pending.
+- **Next step:** Lab 0 remainder: timing script (loop vs vectorized, with written prediction first) in `foundations-lab/labs/`, plus recitation paragraph; verify Module 0 section numbers against the MML PDF; then Week 1.
+- **Status:** PS0 done (self-marked 2026-12-17). MML skim done. Lab 0 tests 4/4 pass (2026-12-19); timing script and recitation pending.
 - **Gates passed:** —
-- **Last updated:** 2026-12-17
+- **Last updated:** 2026-12-19
 
 ## Plan adjustments from PS0
 - PS0 result: **2 ✓ / 4 ~ / 8 ✗ of 14.** Every area has 0–1 ✓, the syllabus's "extra time, take Week 5b without guilt" band. Module 0 is relearning, not review.
@@ -27,6 +27,7 @@ note: The single source of truth for where the course stands. Updated at the end
 |---|---|---|---|---|---|
 | 2026-12-14 | 0 | office hours | Course overview; PS0 and Module 0 plan discussed; created `foundations-lab/` skeleton with Lab 0 tests (4 erroring, as expected) | Sit PS0 closed-book | — |
 | 2026-12-17 | 0 | review | PS0 self-rated and marked; log and profile updated | Skim MML Ch. 1–7 contents, then Lab 0 | — |
+| 2026-12-19 | 0 | lab | MML skim done; `lab0.py` written, reviewed, 4/4 tests pass | Timing script with written prediction, then recitation | — |
 
 ## Scores
 | Week | Item | Conceptual /7 | Formulation /9 | Critical /4 | Total | Notes |
@@ -35,7 +36,7 @@ note: The single source of truth for where the course stands. Updated at the end
 
 | Week | Problem set (✓ / ~ / ✗) | Lab (tests passed, prediction made?) |
 |---|---|---|
-| 0 | PS0: ✓2 ~4 ✗8 (diagnostic, ungraded) | Lab 0: 0/4 |
+| 0 | PS0: ✓2 ~4 ✗8 (diagnostic, ungraded) | Lab 0: tests 4/4; timing prediction not yet made |
 
 ## Error log
 | Date | Week | Item | Category (concept / formulation / algebra / code) | What went wrong | Fixed on (date) |
@@ -54,7 +55,7 @@ note: The single source of truth for where the course stands. Updated at the end
 ## Toolkit status (`foundations-lab/`)
 | Function | Built in | Tested | Notes |
 |---|---|---|---|
-| mean, variance, covariance, batched_matmul | Lab 0 | | Tests written; `toolkit/lab0.py` not yet written |
+| mean, variance, covariance, batched_matmul | Lab 0 | 2026-12-19, 4/4 | No loops, no np.mean/var/cov. `covariance` reuses `mean`; module docstring rewritten 2026-12-19 |
 | project, gram_schmidt | Lab 1 | | |
 | power_iteration, is_psd | Lab 2 | | |
 | grad_check | Lab 3 | | |
