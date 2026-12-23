@@ -158,3 +158,50 @@ $$\Sigma = \begin{bmatrix} \text{Var}(X_1) & \text{Cov}(X_1, X_2) \\ \text{Cov}(
 
 > **Practical Caveat:** Covariance depends on units—measuring height in millimeters instead of meters inflates the covariance number by $1{,}000\times$. Dividing covariance by the standard deviations of $X$ and $Y$ removes the units and gives you **correlation**, which is always bounded between $-1$ and $+1$.
 ---
+# Computing the Inverse of a Non-Square ($m \times n$) Matrix
+
+## The Underlying Problem
+
+Given a non-square matrix $A \in \mathbb{R}^{m \times n}$ ($m \neq n$), we want to find an inverse matrix $X$ that undoes the transformation $A$.
+
+Unlike square matrices, a standard two-sided inverse ($AA^{-1} = A^{-1}A = I$) **does not exist** for rectangular matrices, so standard Gauss-Jordan elimination on $[A \mid I]$ will not work. Instead, we compute the **Moore-Penrose pseudoinverse ($A^+$)**, which generalizes the inverse to any shape and reduces to a **left inverse** or **right inverse** when $A$ has full rank.
+
+---
+
+## 1. The Practical Shortcut: The $A^T A$ Trick (Full-Rank Matrices)
+
+The main trick for a non-square matrix is to multiply it by its own transpose to turn it into a **square, symmetric** matrix—then invert *that* using standard methods (Gauss-Jordan, LU, or Cholesky):
+
+* **Tall matrix ($m > n$, full column rank):**
+  $$A_{\text{left}}^{-1} = (A^T A)^{-1} A^T$$
+  Here, $A^T A$ is a smaller $n \times n$ square matrix. Multiplying on the left gives $A_{\text{left}}^{-1} A = I_n$. *(This is the exact formula behind Ordinary Least Squares linear regression.)*
+
+* **Wide matrix ($n > m$, full row rank):**
+  $$A_{\text{right}}^{-1} = A^T (A A^T)^{-1}$$
+  Here, $A A^T$ is a smaller $m \times m$ square matrix. Multiplying on the right gives $A A_{\text{right}}^{-1} = I_m$. *(This yields the minimum-norm solution to an underdetermined system.)*
+
+---
+
+## 2. General & Numerically Stable Methods
+
+The $A^T A$ trick has two catches: it fails if $A$ is rank-deficient (linearly dependent rows/columns), and forming $A^T A$ **squares the condition number**, which can cause floating-point precision loss. In practice, numerical libraries rely on factorizations instead:
+
+* **SVD (Gold Standard — used by `np.linalg.pinv`):**
+  Factor $A = U \Sigma V^T$. Because $U$ and $V$ are orthogonal ($U^{-1} = U^T$) and $\Sigma$ is diagonal, the pseudoinverse is simply:
+  $$A^+ = V \Sigma^+ U^T$$
+  To form $\Sigma^+$, take the reciprocal ($1/\sigma_i$) of every non-zero singular value, leave the zeros as zero, and transpose the matrix. This works for **any** shape and **any** rank.
+
+* **QR Decomposition (Faster than SVD, more stable than $A^T A$):**
+  For a full-rank tall matrix, factor $A = QR$ (where $Q$ has orthonormal columns and $R$ is upper triangular). Then:
+  $$A^+ = R^{-1} Q^T$$
+  Because $R$ is triangular, $R^{-1} Q^T$ is fast to compute via back-substitution without squaring the condition number.
+
+---
+
+## 3. Diagonal Damping (Regularization)
+
+If you want to use the fast $(A^T A)^{-1} A^T$ shortcut, but $A^T A$ is singular or numerically unstable, add a tiny multiple of the identity matrix before inverting:
+
+$$(A^T A + \lambda I)^{-1} A^T$$
+
+That small $\lambda I$ nudge shifts all eigenvalues away from zero, guaranteeing invertibility. In machine learning, this is **Ridge Regression** (L2 regularization).
