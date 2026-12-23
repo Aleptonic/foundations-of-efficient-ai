@@ -205,3 +205,107 @@ If you want to use the fast $(A^T A)^{-1} A^T$ shortcut, but $A^T A$ is singular
 $$(A^T A + \lambda I)^{-1} A^T$$
 
 That small $\lambda I$ nudge shifts all eigenvalues away from zero, guaranteeing invertibility. In machine learning, this is **Ridge Regression** (L2 regularization).
+---
+# Linear (In)dependence & Pivot Columns
+
+> **Core idea:** Think of linear independence as **"zero redundancy."** A set of vectors is linearly independent if every vector adds a genuinely new direction—meaning the only way to scale and add them to hit the zero vector $\mathbf{0}$ is by setting every weight to $0$.
+
+---
+
+## 1. Formal Definition (Definition 2.12)
+
+Let $V$ be a vector space with $k \in \mathbb{N}$ and vectors $x_1, \dots, x_k \in V$. Consider the equation:
+
+$$\mathbf{0} = \sum_{i=1}^k \lambda_i x_i = \lambda_1 x_1 + \lambda_2 x_2 + \dots + \lambda_k x_k$$
+
+* **Linearly dependent:** There is a **non-trivial solution** where **at least one** scalar weight satisfies $\lambda_i \neq 0$.
+* **Linearly independent:** **Only the trivial solution** exists, i.e., $\lambda_1 = \lambda_2 = \dots = \lambda_k = 0$.
+
+### Breaking Down the Notation
+
+* **$V$ and $x_1, \dots, x_k \in V$:** You have $k$ vectors in the same vector space $V$. This can be $\mathbb{R}^n$, but the definition also works for matrices, polynomials, or functions—anything you can add and scale.
+* **$\mathbf{0}$ vs. $\lambda_i$:** The left side is the **zero vector** $\mathbf{0} \in V$, while the weights $\lambda_i \in \mathbb{R}$ are **scalars**.
+* **Trivial solution ($\lambda_1 = \dots = \lambda_k = 0$):** Setting every scalar to $0$ *always* gives $\mathbf{0}$ no matter what the vectors are, so it tells you nothing about redundancy.
+* **Non-trivial solution (at least one $\lambda_i \neq 0$):** You can cancel back to $\mathbf{0}$ using at least one non-zero weight. Crucially, *some* weights are still allowed to be $0$—not every vector needs to participate for the whole set to be dependent.
+
+### Geometric Intuition (in 3D)
+
+Take three vectors $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{R}^3$:
+* If $\mathbf{c}$ **lifts off the plane** spanned by $\mathbf{a}$ and $\mathbf{b}$, no combination of $\mathbf{a}$ and $\mathbf{b}$ can cancel $\mathbf{c}$ back to the origin $\implies$ **linearly independent**.
+* If $\mathbf{c}$ **lies flat inside that plane**, you can build $\mathbf{c}$ from $\mathbf{a}$ and $\mathbf{b}$ and subtract it to hit $\mathbf{0}$ $\implies$ **linearly dependent**.
+
+---
+
+## 2. Quick Properties of Linear Independence
+
+1. **Strictly binary:** Any set of $k$ vectors is either linearly dependent or linearly independent. There is no third option.
+2. **Zero vector or duplicates $\implies$ automatic dependence:**
+   * **Contains $\mathbf{0}$:** It adds no direction, and you can give it a non-zero weight (e.g., $5 \cdot \mathbf{0} + 0 \cdot x_2 = \mathbf{0}$), breaking independence.
+   * **Two identical vectors ($x_1 = x_2$):** The copy is completely redundant ($1 \cdot x_1 - 1 \cdot x_2 = \mathbf{0}$).
+3. **One vector is a mix (or multiple) of the others $\iff$ dependence:**
+   For non-zero vectors ($x_i \neq \mathbf{0}$) with $k \ge 2$, the set is linearly dependent if and only if at least one vector is a **linear combination** of the others. The simplest special case is when one vector is just a scaled/flipped copy of another: $x_i = \lambda x_j$ ($\lambda \in \mathbb{R}$).
+
+---
+
+## 3. Pivot Columns & the Gaussian Elimination Test
+
+### What is a Pivot Column?
+
+When you apply Gaussian elimination to put a matrix into **row echelon form (REF)**—the "staircase" shape where all entries below each leading entry are zero:
+* A **pivot** is the first non-zero entry from the left in each row.
+* A **pivot column** is any column that contains a pivot.
+
+Example (already in REF):
+
+$$\begin{bmatrix} \mathbf{1} & 2 & 3 \\ 0 & \mathbf{4} & 5 \\ 0 & 0 & 0 \end{bmatrix}$$
+
+* **Columns 1 and 2** are **pivot columns** (pivots are $\mathbf{1}$ and $\mathbf{4}$).
+* **Column 3** has no pivot—it is a **non-pivot (free) column**.
+
+> **Intuition:** Pivot columns correspond to the original vectors that add new directions. Non-pivot columns are redundant—they can be built from the pivot columns.
+
+### How to Test Vectors Practically
+
+1. Stack the vectors $x_1, \dots, x_k$ as the **columns** of a matrix $A$.
+2. Run Gaussian elimination until $A$ is in **row echelon form (REF)**.
+3. Check the columns:
+   * **Every column is a pivot column** $\implies$ **linearly independent**.
+   * **At least one column has no pivot** $\implies$ **linearly dependent**.
+
+*Why REF is enough (no need for RREF):* Moving from REF to reduced row-echelon form only scales pivots to $1$ and clears entries *above* them. Those steps never create or remove a pivot, so you already have the answer once you reach REF.
+
+---
+
+## 4. How Everything Connects
+
+Definition 2.12 directly implies both the "linear combination" property and the pivot-column test:
+
+1. **Isolating a redundant vector:**
+   If a non-trivial combination sums to $\mathbf{0}$, some specific weight $\lambda_j \neq 0$. Divide through by $\lambda_j$:
+   $$x_j = -\sum_{i \neq j} \frac{\lambda_i}{\lambda_j} x_i$$
+   That proves $x_j$ can be built purely from the other vectors. If only the trivial solution exists, every $\lambda_j = 0$, so no vector can be isolated this way.
+
+2. **Viewing Definition 2.12 as $A\boldsymbol{\lambda} = \mathbf{0}$:**
+   Stack $x_1, \dots, x_k$ as columns of $A$ and pack the scalars into $\boldsymbol{\lambda} = [\lambda_1, \dots, \lambda_k]^T$:
+
+   | REF Result | Solutions to $A\boldsymbol{\lambda} = \mathbf{0}$ | Verdict |
+   | :--- | :--- | :--- |
+   | **Every column has a pivot** (no free variables) | Only $\boldsymbol{\lambda} = \mathbf{0}$ (trivial) | **Linearly independent** |
+   | **At least one non-pivot column** (free variable exists) | Infinitely many $\boldsymbol{\lambda} \neq \mathbf{0}$ (non-trivial) | **Linearly dependent** |
+
+---
+
+## 5. Concrete Examples & Edge Case
+
+* **Linearly dependent (partial redundancy):**
+  $$x_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad x_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad x_3 = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$$
+  Picking $\lambda_1 = 2,\; \lambda_2 = 0,\; \lambda_3 = -1$ gives $2x_1 + 0x_2 - x_3 = \mathbf{0}$. Even though $\lambda_2 = 0$ (so $x_2$ sits out), at least one weight is non-zero—the set $\{x_1, x_2, x_3\}$ is **dependent**.
+
+* **Linearly independent:**
+  $$x_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad x_2 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
+  Setting $\lambda_1 x_1 + \lambda_2 x_2 = \begin{bmatrix} \lambda_1 + \lambda_2 \\ \lambda_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ forces $\lambda_2 = 0$ (bottom row), which forces $\lambda_1 = 0$ (top row). Only the trivial solution exists—**independent**.
+
+* **Single-vector edge case ($k = 1$):**
+  $\lambda_1 x_1 = \mathbf{0}$ allows $\lambda_1 \neq 0$ only when $x_1 = \mathbf{0}$. So any single non-zero vector is **linearly independent**, while $\{\mathbf{0}\}$ alone is **linearly dependent**.
+---
+
